@@ -1,0 +1,78 @@
+\subsection{Surface Pressure Prediction with Limited Training Samples}
+\label{sec:small-sample-pressure-prediction}
+
+The target-wing dataset comprises 437 aerodynamic cases, of which 308 constitute the candidate training set, with 41 and 88 cases reserved for validation and testing, respectively. To maintain adequate coverage of the geometric and flow parameter space with limited training samples, the training wings were selected using a weighted maximin distance criterion subject to sampling quotas for the Mach number and angle of attack, with the distance metric accounting for normalized flow conditions, planform parameters, sectional thickness-to-chord ratios, and principal components of the sectional airfoil geometries. Seven training sizes of $N=10$, 20, 30, 40, 50, 80, and 100 were considered by progressively extending the training subsets while keeping the validation and test sets unchanged.
+
+Three models with the same network backbone and training objective were considered: direct learning from wing geometry and flow conditions, sectional knowledge-guided learning incorporating sectional pressure predictions and pretrained aerodynamic features, and hierarchical knowledge-guided learning further incorporating the wing-root and wing-tip pressure corrections. At each training size, the three models were trained on identical subsets for up to 600 epochs using the AdamW optimizer with an initial learning rate of $5\times10^{-4}$, a weight decay of $3\times10^{-4}$, and a batch size of two wings, with model selection based on the validation RMSE. Five independent random seeds were specified for training, and the prediction accuracy was evaluated using the mean and sample standard deviation of the pressure RMSE and MAE on the 88 test wings across the available independent training runs.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth,height=0.40\textheight,keepaspectratio]{figures/Fig13_pressure_training_size/final/FigC1_TrainingSize_PressureAccuracy_clean.pdf}
+    \caption{Surface pressure prediction errors at different target-wing training sizes. Error bars denote the sample standard deviations across independent training runs.}
+    \label{fig:pressure-training-size}
+\end{figure}
+
+As shown in Fig.~\ref{fig:pressure-training-size}, the prediction errors of direct learning decrease rapidly with increasing training size, whereas both knowledge-guided models achieve substantially lower errors at small training sizes. With only 10 training wings, hierarchical knowledge-guided learning reduces the RMSE and MAE by 65.8\% and 74.3\%, respectively, relative to direct learning, and achieves a 25.1\% lower RMSE than direct learning with 50 training wings. The more gradual variation in the errors of the knowledge-guided models with training size suggests a reduced dependence on target-wing data for learning the underlying pressure characteristics. Although the differences between the three learning curves narrow as the training size increases, the RMSE reduction achieved by hierarchical knowledge-guided learning remains 33.1\% at $N=100$, as summarized in Table~\ref{tab:pressure-training-size}.
+
+\begin{table}[!htb]
+    \caption{Surface pressure prediction RMSE at representative training sizes.}
+    \label{tab:pressure-training-size}
+    \centering
+    \begin{tabular}{ccccc}
+        \hline\hline
+        & \multicolumn{3}{c}{RMSE (mean $\pm$ SD)} & \\
+        \cline{2-4}
+        $N$
+        & \shortstack{Direct\\learning}
+        & \shortstack{Sectional\\knowledge}
+        & \shortstack{Hierarchical\\knowledge}
+        & Reduction$^{a}$ \\
+        \hline
+        10  & $0.10493\pm0.00470$ & $0.05150\pm0.00072$ & $\mathbf{0.03593}\pm0.00117$ & 65.8\% \\
+        20  & $0.06893\pm0.00164$ & $0.04293\pm0.00094$ & $\mathbf{0.03210}\pm0.00077$ & 53.4\% \\
+        50  & $0.04797\pm0.00250$ & $0.03258\pm0.00210$ & $\mathbf{0.02434}\pm0.00079$ & 49.2\% \\
+        100 & $0.02796\pm0.00117$ & $0.02170\pm0.00157$ & $\mathbf{0.01869}\pm0.00034$ & 33.1\% \\
+        \hline\hline
+    \end{tabular}
+
+    \vspace{2pt}
+    {\footnotesize $^{a}$Relative reduction in the mean RMSE of hierarchical knowledge-guided learning with respect to direct learning.}
+\end{table}
+
+The upper-surface pressure prediction errors are considerably larger than those on the lower surface, with the spatial distributions at $N=20$ presented in Fig.~\ref{fig:upper-surface-spatial-rmse}. For direct learning, the largest errors occur over the forward and middle chordwise portions of the outboard wing, extending over a considerable spanwise range. The introduction of sectional aerodynamic knowledge suppresses these high-error regions, particularly where the upper-surface pressure distribution exhibits pronounced chordwise variations, while the regional corrections further reduce the errors over the inboard wing. Across the three models, the proportion of upper-surface nodes with RMSE exceeding 0.10 decreases from 22.66\% to 3.40\% and further to 1.51\%, with the remaining high-error regions concentrated primarily over the outboard portion of the wing.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth,height=0.38\textheight,keepaspectratio]{figures/Fig14_upper_surface_spatial_rmse/final/FigC2_UpperSurface_Spatial_RMSE_030.pdf}
+    \caption{Spatial distributions of upper-surface pressure prediction RMSE at $N=20$. The nodewise RMSE values are calculated across the 88 test wings and averaged over independent training runs.}
+    \label{fig:upper-surface-spatial-rmse}
+\end{figure}
+
+Figure~\ref{fig:representative-pressure-predictions} compares the pressure predictions for three test wings at $N=20$ using training seed 3407, selected near the maximum and approximately the 30th and 40th percentile positions in the descending RMSE ranking of the hierarchical knowledge-guided model. The zero-shot pressure priors capture the general pressure patterns of the three wings, including the upper-surface suction regions and their spanwise development, but exhibit local discrepancies in the outboard regions. These discrepancies are substantially reduced after knowledge-guided learning, particularly for Cases 2 and 3, where the final pressure predictions are more accurate than those obtained through direct learning despite the larger initial errors of the pressure priors.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{figures/Fig15_representative_pressure_predictions/final/FigC3_rows_002_028_038_Err025.png}
+    \caption{Surface pressure predictions for three test wings at $N=20$: (a) upper-surface pressure distributions and corresponding absolute prediction errors and (b) chordwise pressure distributions at eight spanwise stations.}
+    \label{fig:representative-pressure-predictions}
+\end{figure}
+
+The improvement in pressure reconstruction can be examined more closely from the chordwise distributions in Fig.~\ref{fig:representative-pressure-predictions}(b). At $\eta\approx0.60$ in Case 1, the introduction of hierarchical aerodynamic knowledge improves the prediction of the rapid upper-surface pressure rise, bringing its chordwise location closer to the CFD result, whereas discrepancies in its magnitude and the subsequent pressure recovery are still visible farther outboard at $\eta\approx0.90$. Similar improvements in the location of the pressure rise are observed at $\eta\approx0.90$ in Case 2, with the reconstructed pressure distributions of Case 3 showing closer agreement with CFD at $\eta\approx0.60$ and 0.80. The concentration of errors around these rapid pressure variations is consistent with the spatial error distributions in Fig.~\ref{fig:upper-surface-spatial-rmse}, since small chordwise displacements in regions of large pressure gradients can produce considerable local pressure errors.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{figures/Fig16_spanwise_pressure_rmse/final/FigC4_Spanwise_RMSE_Final.pdf}
+    \caption{Spanwise distributions of upper- and lower-surface pressure prediction RMSE at $N=10$, 20, and 100. The curves represent the mean sectional RMSE across the 88 test wings and available independent training runs, with shaded bands indicating one sample standard deviation across the training runs.}
+    \label{fig:spanwise-pressure-rmse}
+\end{figure}
+
+Figure~\ref{fig:spanwise-pressure-rmse} shows how the spanwise error distributions evolve with training size. At $N=10$, the upper-surface errors of direct learning increase markedly from the wing root toward the tip, whereas the introduction of sectional aerodynamic knowledge considerably weakens this spanwise dependence. As the training size increases to 100, the two knowledge-guided models yield increasingly similar error distributions over the middle and outboard portions of the wing, while a distinct difference remains near the wing root on both surfaces. In particular, the additional regional corrections reduce the upper-surface RMSE in the wing-root region by 34.9\% at $N=100$, compared with approximately 7.2\% in the wing-tip region. The persistence of the improvement near the wing root reflects the value of separately representing localized finite-span pressure variations that are not sufficiently described by the sectional response, even when considerably more target-wing training data are available.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth,height=0.65\textheight,keepaspectratio]{figures/Fig17_wingwise_knowledge_contribution/final/FigC5_Regional_RMSE_Parity_N20.pdf}
+    \caption{Paired comparisons of regional pressure prediction RMSE for successive levels of aerodynamic knowledge at $N=20$. Each point represents one of the 88 test wings, with the regional RMSE averaged over available independent training runs. The upper row compares direct learning with sectional knowledge-guided learning, and the lower row compares sectional and hierarchical knowledge-guided learning. Points below the dashed diagonal indicate a reduction in prediction error.}
+    \label{fig:wingwise-knowledge-contribution}
+\end{figure}
+
+The paired regional errors of individual test wings at $N=20$ are compared in Fig.~\ref{fig:wingwise-knowledge-contribution}, with the wing divided into root, midspan, and tip regions at $\eta=0.2$ and 0.8 and the errors evaluated jointly over both surfaces. The introduction of sectional aerodynamic knowledge reduces the regional prediction errors across most test wings, with larger absolute reductions generally observed for cases exhibiting larger direct-learning errors, suggesting that sectional knowledge parameterized by local geometry and flow conditions can represent pressure response characteristics shared by wings with different sectional geometries and planforms. Further incorporation of regional pressure corrections reduces the median wing-wise RMSE in the wing-root region by approximately one half, whereas the additional improvement in the wing-tip region is less pronounced. Since the pressure distribution near the wing tip is influenced not only by the local sectional response but also by the spanwise loading distribution and three-dimensional flow features such as tip vortices, regional corrections parameterized by local geometry, flow conditions, and normalized distance may not fully represent the differences in wing-tip flow among different wing configurations.
