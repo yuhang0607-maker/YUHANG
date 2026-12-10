@@ -1,0 +1,17 @@
+% !TeX root = ../main.tex
+
+\section{Architecture of the Target-Wing Residual Pressure Network}
+\label{app:target-residual}
+
+The architecture of the target-wing residual pressure prediction network is illustrated in Fig.~\ref{fig:appendix-target-residual-network}. The model takes the constructed pressure prior, local geometric and flow-condition parameters, spanwise position, and frozen features extracted from the sectional pressure model as inputs, and predicts the pressure residuals on the upper and lower surfaces. Separate surface encoders are employed to extract local aerodynamic features, which are subsequently processed by axial residual blocks to capture chordwise and spanwise variations. A spanwise Transformer is introduced to establish interactions between different spanwise sections, while a global spanwise branch further incorporates the overall aerodynamic context and cross-surface information.
+
+An additional parametric correction branch is introduced for the upper surface to represent shock-related pressure variations. This branch predicts the shock location, width, presence factor, and two amplitude parameters, which are used to construct a localized pressure correction. The predicted residuals and the parametric correction are combined with the pressure prior to obtain the final pressure distributions on both surfaces. The output layers are initialized to zero so that the initial network prediction reproduces the prescribed pressure prior.
+
+The model is trained using the pressure reconstruction loss, supplemented by auxiliary losses associated with shock location, pressure-rise magnitude, and shock presence. These auxiliary terms provide additional supervision for capturing the localized pressure variations associated with transonic shock waves. During training, the parameters of the pretrained sectional and regional correction models remain frozen, while the target-domain residual network and its associated prior parameters are optimized according to the training procedure described in Sec.~\ref{sec:target-prediction}.
+    
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figures/Appendix_C_Residual_Network/M2_Target_Residual_Network_Revised.png}
+    \caption{Architecture of the target-wing residual pressure prediction network.}
+    \label{fig:appendix-target-residual-network}
+\end{figure*}

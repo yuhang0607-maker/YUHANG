@@ -1,0 +1,55 @@
+\subsection{Assessment of the Hierarchical Pressure Prior}
+\label{sec:hierarchical-pressure-prior-assessment}
+
+\subsubsection{Contributions of Hierarchical Aerodynamic Knowledge}
+\label{sec:hierarchical-knowledge-contributions}
+
+Figure~\ref{fig:knowledge-combinations} illustrates four pressure priors constructed from different combinations of aerodynamic knowledge, including the sectional pressure prediction alone, its combination with either the wing-tip or wing-root pressure correction, and the combined prior incorporating both regional corrections.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=3.45in,keepaspectratio]{figures/Fig10_knowledge_combinations/final/Fig2_Knowledge_Combinations_UnitAmplitude.pdf}
+    \caption{Pressure priors constructed from different combinations of aerodynamic knowledge.}
+    \label{fig:knowledge-combinations}
+\end{figure}
+
+The four pressure priors were evaluated on a common set of 426,104 valid surface nodes distributed over 4,348 spanwise sections of the 41 validation wings. Table~\ref{tab:hierarchical-knowledge-comparison} summarizes the overall RMSE values before and after surface-specific amplitude calibration using the $N=20$ training subset. Under unit-amplitude transfer, incorporating the wing-root correction reduces the overall RMSE from 0.147808 to 0.068562, corresponding to a reduction of 53.6\%. As shown by the spanwise error distributions in Fig.~\ref{fig:prior-spanwise-rmse}, this improvement extends from the wing-root region toward the midspan, whereas the contribution of the wing-tip correction is more localized and differs between the upper and lower surfaces. Although the latter reduces pressure prediction errors over part of the lower-surface tip region, its less favorable effect on the upper surface limits the overall improvement.
+
+\begin{table}[!htb]
+    \caption{Overall pressure-prior RMSE for different combinations of aerodynamic knowledge on the validation set.}
+    \label{tab:hierarchical-knowledge-comparison}
+    \centering
+    \begin{tabular}{lcc}
+        \hline\hline
+        Knowledge combination & \shortstack{Unit-amplitude\\RMSE} & \shortstack{Calibrated RMSE\\($N=20$)} \\
+        \hline
+        Sectional only           & 0.147808 & 0.147808 \\
+        Sectional + tip          & 0.150811 & 0.143616 \\
+        Sectional + root         & \textbf{0.068562} & 0.067843 \\
+        Sectional + root and tip & 0.088366 & \textbf{0.064634} \\
+        \hline\hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth,height=0.40\textheight,keepaspectratio]{figures/Fig11_prior_spanwise_rmse/final/Fig3_Spanwise_RMSE_UnitAmplitude.pdf}
+    \caption{Spanwise distributions of unit-amplitude pressure-prior RMSE on the upper and lower surfaces of the validation wings.}
+    \label{fig:prior-spanwise-rmse}
+\end{figure}
+
+After surface-specific amplitude calibration, the overall RMSE of the combined pressure prior decreases from 0.088366 to 0.064634, representing a reduction of 26.9\%, and is 4.73\% lower than that of the independently calibrated root-corrected prior. Removing the wing-tip correction while retaining the calibrated root-correction amplitudes increases the RMSE to 0.067932, corresponding to an error reduction of 4.85\% attributable to the retained wing-tip contribution under the same amplitude setting. However, the combined prior outperforms the independently calibrated root-corrected prior for only 20 of the 41 validation wings, indicating that the effectiveness of the wing-tip knowledge transfer depends on the target configuration and the appropriate scaling of the regional pressure corrections.
+
+
+\subsubsection{Pressure Prior Reconstruction}
+\label{sec:pressure-prior-reconstruction}
+
+Figure~\ref{fig:pressure-prior-reconstruction} compares the CFD pressure distributions with four unit-amplitude pressure priors for a test wing with a relatively large reconstruction error at $M_\infty=0.733$ and $\alpha=3.92^\circ$. The sectional pressure prior overpredicts the suction near the wing-root leading edge and fails to reproduce the spanwise variation of the low-pressure region on the upper surface. Incorporating the wing-root correction substantially improves the spatial distribution of the upper-surface suction region and recovers the low-pressure region on the inboard portion of the lower surface, bringing the reconstructed pressure fields into closer agreement with the CFD results. The wing-tip correction primarily modifies the local pressure distribution near the wing tip, with relatively little influence on the overall pressure pattern.
+
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=3.45in,height=0.48\textheight,keepaspectratio]{figures/Fig12_pressure_prior_reconstruction/final/Fig4_Pressure_Contours_sample_0395_UnitAmplitude.pdf}
+    \caption{CFD and unit-amplitude pressure-prior distributions for the complete-section test wing with the highest combined-prior RMSE.}
+    \label{fig:pressure-prior-reconstruction}
+\end{figure}

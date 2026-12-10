@@ -1,0 +1,106 @@
+
+\begin{table*}[htbp]
+    \centering
+    \caption{Principal design variables and prescribed sampling ranges of the aerodynamic databases.}
+    \label{tab:design-space}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{@{}lllll@{}}
+        \hline
+        Category & Parameter & Symbol & Sampling range & Database \\
+        \hline
+
+        Flow conditions
+        & Mach number
+        & $M_\infty$
+        & $0.70$--$0.80$
+        & All \\
+
+        & Angle of attack
+        & $\alpha$
+        & $0^\circ$--$4^\circ$
+        & All \\
+
+        & Reynolds number
+        & $Re$
+        & $6.0\times10^6$--$3.0\times10^7$
+        & Knowledge \\
+
+        \hline
+
+        Knowledge-domain parameters
+        & Normalized CST coefficient perturbation
+        & $\delta A_{i,s}$
+        & approximately $[-1,1]$
+        & Knowledge \\
+
+        & Thickness-to-chord ratio
+        & $t/c$
+        & approximately $0.06$--$0.16$
+        & Knowledge \\
+
+        & Sweep angle
+        & $\Lambda$
+        & $25^\circ$--$35^\circ$
+        & Knowledge \\
+
+        & Semispan
+        & $b/2$
+        & \SI{10}{m}
+        & Finite-span knowledge \\
+
+        & Chord
+        & $c$
+        & \SI{1}{m}
+        & Finite-span knowledge \\
+
+        \hline
+
+        Target-wing parameters
+        & Spanwise CST shape controls (30)
+        & $q_{j,s,k}$
+        & $[-1,1]$
+        & Target \\
+
+        & Root thickness-to-chord ratio
+        & $\tau_{\mathrm{root}}$
+        & $0.09$--$0.16$
+        & Target \\
+
+        & Tip thickness-to-chord ratio
+        & $\tau_{\mathrm{tip}}$
+        & $[0.06,\tau_{\mathrm{root}}]$
+        & Target \\
+
+        & Thickness-distribution exponent
+        & $p$
+        & $1$--$2$
+        & Target \\
+
+        & Aspect ratio
+        & $AR$
+        & $7$--$11$
+        & Target \\
+
+        & Quarter-chord sweep angle
+        & $\Lambda_{c/4}$
+        & $25^\circ$--$35^\circ$
+        & Target \\
+
+        & Taper ratio
+        & $\lambda$
+        & $0.20$--$0.40$
+        & Target \\
+
+        & Root chord (fixed)
+        & $c_r$
+        & \SI{5.0}{m}
+        & Target \\
+
+        & Flight altitude (fixed)
+        & $H$
+        & \SI{10400}{m}
+        & Target \\
+
+        \hline
+    \end{tabular}
+\end{table*}

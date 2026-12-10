@@ -1,0 +1,41 @@
+\subsection{Hierarchical Aerodynamic Knowledge Modeling}
+\label{sec:knowledge-learning}
+
+\subsubsection{Sectional Pressure Model}
+\label{sec:sectional-baseline}
+
+The sectional pressure model establishes a nonlinear mapping from airfoil geometry and flow conditions to the upper- and lower-surface pressure distributions of infinite-span swept wings. The airfoil geometry is represented on separate chordwise grids for the two surfaces, each comprising three input channels: the normalized surface ordinate $y/c$, the affinely rescaled chordwise coordinate $x/c$, and the logarithm of the local nodal spacing relative to its mean. The flow conditions are represented by the vector $\boldsymbol{\mu}=[M_\infty,\alpha,\Lambda,\log_{10}(Re/10^{7})]^{\mathsf T}$, with the model output consisting of the pressure coefficients at the corresponding upper- and lower-surface chordwise nodes.
+
+Separate one-dimensional convolutional branches are employed to extract chordwise geometric features from the two surfaces, which are conditioned on the flow parameters and subsequently combined to account for cross-surface aerodynamic interactions. Surface-specific output branches recover the pressure distributions on their respective chordwise grids, with the detailed network architecture provided in Appendix~\ref{app:sectional-pressure-model}.
+
+The model is trained on the infinite-span swept-wing database by minimizing the mean squared error of the pressure predictions, with equal weighting assigned to the upper and lower surfaces:
+\begin{equation}
+    \mathcal L_{\mathrm{sec}}
+    =
+    \frac{1}{2}
+    \sum_{s\in\{u,l\}}
+    \frac{1}{N_s-1}
+    \sum_{i=2}^{N_s}
+    \left(
+    \widehat C_{p,s,i}^{\mathrm{sec}}
+    -
+    C_{p,s,i}^{\mathrm{CFD}}
+    \right)^2,
+    \label{eq:sectional-pressure-loss}
+\end{equation}
+where $s\in\{u,l\}$ denotes the upper or lower surface, $N_s$ is the corresponding number of chordwise nodes, and $\widehat C_{p,s,i}^{\mathrm{sec}}$ and $C_{p,s,i}^{\mathrm{CFD}}$ are the predicted and CFD pressure coefficients at node $i$, respectively.
+
+
+\subsubsection{Wing-Root and Wing-Tip Correction Models}
+\label{sec:regional-correction}
+
+Under matched airfoil geometry and flow conditions, the pressure correction associated with finite-span effects is defined as
+\begin{equation}
+    \Delta C_{p,s}^{\mathrm{CFD}}(d,\xi)
+    = C_{p,s}^{\mathrm{fin,CFD}}(d,\xi)
+    - C_{p,s}^{\infty,\mathrm{CFD}}(\xi),
+    \label{eq:regional-cfd-discrepancy}
+\end{equation}
+where $C_{p,s}^{\mathrm{fin,CFD}}$ and $C_{p,s}^{\infty,\mathrm{CFD}}$ are the CFD pressure coefficients of the paired constant-chord finite-span and infinite-span configurations, respectively, and $\xi=x/c$ is the normalized chordwise coordinate. The normalized distance $d$ is defined as $d_r=z/c$ for the wing-root region and $d_t=(b_h-z)/c$ for the wing-tip region, where $z$ is measured from the wing root, $b_h$ is the half-span, and $c$ is the chord length. Both correction regions extend five chord lengths from their respective spanwise boundaries.
+
+The two correction models share a one-dimensional convolutional residual architecture (Appendix~\ref{app:regional-correction-models}), which processes each spanwise section independently using the local airfoil geometry, flow-condition vector $\boldsymbol{\mu}$, regional distance $d_r$ or $d_t$, and pressure distributions obtained from the frozen sectional pressure model. The models are trained separately to predict the upper- and lower-surface pressure corrections by minimizing the mean squared error relative to the CFD pressure differences defined in Eq.~\eqref{eq:regional-cfd-discrepancy}.
