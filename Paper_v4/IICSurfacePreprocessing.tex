@@ -1,0 +1,14 @@
+\subsection{Surface Data Preprocessing}
+\label{sec:data-preprocessing}
+
+The CFD surface data were processed separately for the upper and lower surfaces in the local chordwise coordinate $\xi=x/c$. The surface geometry and pressure coefficients were resampled using piecewise cubic Hermite interpolation (PCHIP) \cite{FritschButland1984}.
+
+To account for the more complex pressure distributions on the upper surface under transonic conditions, a total of 100 chordwise nodes were allocated between the upper and lower surfaces using a weighting ratio of $1.8:1$, resulting in 64 and 36 nodes, respectively. On each surface, the nodes were clustered near the leading edge, with the interval widths gradually increasing to a constant value downstream. The relative interval widths were prescribed using a fifth-order smoothstep function $S(t)=6t^5-15t^4+10t^3$ as
+\begin{equation}
+    w_{s,j}
+    =
+    1+(\gamma_s-1)
+    S\left(\min\left\{\frac{j}{K_s},1\right\}\right),
+    \label{eq:chordwise-spacing}
+\end{equation}
+where $j=0,\ldots,n_s-2$, $K_s=\max\{1,\lfloor\rho_s(n_s-2)\rfloor\}$, and $n_s$ denotes the number of nodes on surface $s$. The parameters $\rho_s$ and $\gamma_s$, which govern the transition to uniform spacing and the interval-width ratio, are set to $(0.28,5.0)$ and $(0.24,4.0)$ for the upper and lower surfaces, respectively. The chordwise node coordinates are determined from the normalized cumulative interval widths.The paired infinite-span and constant-chord wing data are resampled at identical chordwise locations to obtain finite-span pressure corrections by pointwise subtraction.

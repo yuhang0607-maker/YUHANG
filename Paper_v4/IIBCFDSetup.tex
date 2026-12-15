@@ -1,0 +1,58 @@
+\subsection{CFD Method and Grid Sensitivity}
+\label{sec:cfd-setup}
+
+\subsubsection{Numerical Method}
+\label{sec:numerical-method}
+
+CFD simulations were performed using ADflow \cite{Mader2020ADflow}, a structured multiblock finite-volume solver. The steady Reynolds-averaged Navier--Stokes (RANS) equations were solved with the Spalart--Allmaras turbulence model. The wing surface was treated as an adiabatic no-slip wall, with symmetry and freestream conditions imposed at the symmetry plane and far-field boundaries, respectively. The convective terms were discretized using central differencing with scalar artificial dissipation. Runge--Kutta iterations were used for initialization, followed by approximate Newton--Krylov (ANK) \cite{Yildirim2019ANK} and Newton--Krylov (NK) iterations. All calculations employed a residual convergence criterion of $R/R_0\leq10^{-10}$, where $R_0$ is the initial total residual.
+
+\subsubsection{Grid Sensitivity}
+\label{sec:grid-sensitivity}
+
+The infinite-span and constant-chord swept-wing grids had the same sectional resolution of $333\times97$ in the circumferential and wall-normal directions. The near-wall spacing was selected to maintain $y^{+}<1$. The far-field boundary of the infinite-span mesh was located approximately $30c$ from the airfoil.
+
+Grid sensitivity was examined for a constant-chord swept wing with $t/c=0.1195$, $\Lambda_{c/4}=33.33^\circ$, $c=\SI{1}{m}$, and $b/2=\SI{10}{m}$ at $M_\infty=0.76$, $\alpha=2.0^\circ$, and $Re_c=6.1686\times10^6$. The coarse, medium, and fine grids used the same block topology, first-cell height of $5\times10^{-6}c$, and far-field distance of $50c$. The medium grid is shown in Fig.~\ref{fig:medium-grid}.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.94\linewidth]
+        {Fig03.pdf}
+    \caption{Computational mesh of the representative swept wing.}
+    \label{fig:medium-grid}
+\end{figure}
+
+Table~\ref{tab:grid-sensitivity} lists the grid resolutions and corresponding aerodynamic coefficients, where $N_c$, $N_s$, and $N_n$ denote the circumferential, spanwise, and wall-normal point counts, respectively.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Grid sensitivity of aerodynamic coefficients.}
+    \label{tab:grid-sensitivity}
+    \begingroup
+    \small
+    \setlength{\tabcolsep}{8pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{lccccc}
+        \hline
+        Grid & $N_c\times N_s\times N_n$ & Cells ($10^6$)
+        & $C_L$ & $C_D$ & $C_{M_z}$ \\
+        \hline
+        Coarse & $261\times81\times81$ & 1.828
+        & 0.390022 & 0.0116301 & 1.351364 \\
+        Medium & $333\times97\times97$ & 3.113
+        & 0.390872 & 0.0116498 & 1.354607 \\
+        Fine & $375\times117\times117$ & 5.378
+        & 0.391049 & 0.0116549 & 1.355009 \\
+        \hline
+    \end{tabular}
+    \endgroup
+\end{table}
+
+The relative differences in $C_L$, $C_D$, and $C_{M_z}$ between the medium and fine grids are all below 0.05\%. The sectional pressure distributions at $z=0.5$, $5.0$, and $9.5$~m are compared in Fig.~\ref{fig:cp-grid-sensitivity}. The medium- and fine-grid pressure distributions are in close agreement at all three sections. The medium-grid resolution of $333\times97\times97$ was therefore adopted for the finite-wing calculations.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.94\linewidth]
+        {Fig04.pdf}
+    \caption{Grid sensitivity of sectional pressure distributions.}
+    \label{fig:cp-grid-sensitivity}
+\end{figure}

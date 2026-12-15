@@ -1,0 +1,22 @@
+\section{Architecture of the Sectional Pressure Model}
+\label{app:sectional-pressure-model}
+
+The architecture of the sectional pressure model is illustrated in Fig.~\ref{fig:sectional-architecture}. It consists of two surface-specific convolutional branches, a shared flow-condition encoder, a global feature-fusion module, and separate pressure prediction heads.
+
+The flow-condition encoder maps the four-dimensional flow-condition vector $\boldsymbol{\mu}$ into a 128-dimensional embedding $\mathbf h$. For each surface, an initial one-dimensional convolution maps the three geometric input channels to 128 feature channels, followed by eight FiLM-modulated residual blocks with dilation factors $(1,2,4,1,2,4,1,2)$. The intermediate features are modulated by the flow-condition embedding through feature-wise linear modulation:
+\begin{equation}
+    \widetilde{\mathbf H}
+    =\left[\mathbf 1+\boldsymbol\gamma(\mathbf h)\right]
+    \odot \operatorname{GN}(\mathbf H)+\boldsymbol\beta(\mathbf h),
+    \label{eq:sectional-film}
+\end{equation}
+where $\operatorname{GN}$ denotes group normalization, and $\boldsymbol\gamma$ and $\boldsymbol\beta$ are condition-dependent channelwise modulation parameters. All convolutional residual blocks preserve the original chordwise resolution without downsampling.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{Fig19.pdf}
+    \caption{Architecture of the sectional pressure model with surface-specific convolutional branches and shared global feature fusion.}
+    \label{fig:sectional-architecture}
+\end{figure*}
+
+The extracted upper- and lower-surface features are independently aggregated into 128-dimensional vectors through quadrature-weighted pooling. These vectors are concatenated with the condition embedding $\mathbf h$ to form a 384-dimensional vector, which is processed by a shared fusion network with dimensions $384\rightarrow256\rightarrow256$. The output is divided into two 128-dimensional feature increments, which are broadcast along the corresponding chordwise grids and added to the surface-specific features. Separate prediction heads then map the fused features to the upper- and lower-surface pressure coefficients.

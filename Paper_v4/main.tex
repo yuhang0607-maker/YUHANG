@@ -1,0 +1,107 @@
+\documentclass[journal]{new-aiaa}
+
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage[version=4]{mhchem}
+\usepackage{siunitx}
+\usepackage{longtable,tabularx}
+\setlength\LTleft{0pt}
+\usepackage{placeins}
+\usepackage{float}
+
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.75}
+
+
+\title{Data-Efficient Pressure Prediction on Transonic Swept Wings
+Using a Hierarchical Aerodynamic Prior}
+
+\author{Yuhang Ma\footnote{Ph.D. Student, National Key Laboratory of Aircraft Configuration Design, School of Aeronautics.},
+Boyuan Hu\footnote{Master's Student, National Key Laboratory of Aircraft Configuration Design, School of Aeronautics.},
+and Tihao Yang\footnote{Associate Professor, National Key Laboratory of Aircraft Configuration Design, School of Aeronautics.}}
+\affil{Northwestern Polytechnical University, Xi'an, Shaanxi 710072, China}
+
+\author{Yayun Shi\footnote{Associate Professor, State Key Laboratory for Strength and Vibration of Mechanical Structures,
+School of Aerospace Engineering.\newline Corresponding author, yayunshi@xjtu.edu.cn.}}
+\affil{Xi'an Jiaotong University, Xi'an, Shaanxi 710049, China}
+
+\author{Junqiang Bai\footnote{Professor, National Key Laboratory of Unmanned Aerial Vehicle Technology,
+Integrated Research and Development Platform of Unmanned Aerial Vehicle Technology.}}
+\affil{Northwestern Polytechnical University, Xi'an, Shaanxi 710072, China}
+
+\begin{document}
+
+\maketitle
+
+\input{Abstract}
+
+\input{nomenclature}
+
+\input{IIntroduction}
+
+\section{Database Generation and Preprocessing}
+\label{sec:database-generation}
+
+\input{IIADataDesign}
+
+\input{IIBCFDSetup}
+
+\input{IICSurfacePreprocessing}
+
+\section{Hierarchical Aerodynamic Knowledge Transfer}
+\label{sec:methodology}
+
+\input{IIIAOverallFramework}
+
+\input{IIIBKnowledgeLearning}
+
+\input{IIICKnowledgeProjection}
+
+\input{IIIDResidualPrediction}
+
+\section{Results and Discussion}
+\label{sec:results-and-discussion}
+
+\input{IVAKnowledgeModelValidation}
+
+\input{IVBHierarchicalPressurePrior}
+
+\input{IVCLimitedSamplePressurePrediction}
+
+\input{IVDAerodynamicCoefficientPrediction}
+
+\FloatBarrier
+\input{VConclusions}
+
+\appendix
+\titleformat{\section}
+  {\large\bfseries\singlespacing\centering}
+  {Appendix~\thesection:\space}{0pt}{#1}[]
+
+\input{ANeuralNetworkArchitectures}
+\input{BRegionalCorrectionModels}
+\input{CTargetWingResidualPressureNetwork}
+
+\section*{Acknowledgments}
+This work was supported by the National Natural Science Foundation of China
+(General Program, Grant Nos.~5267120596 and 52572421) and the Joint Fund for
+Basic Research on Large Aircraft of the National Natural Science Foundation of
+China (Grant No.~U2570215).
+
+Portions of this manuscript benefited from the use of DeepSeek-V4 to improve readability, grammar, and language clarity. No AI-generated research data, figures, or conclusions were used. The authors reviewed and revised all outputs and take full responsibility for the content.
+
+\section*{Data Availability}
+The data that support the findings of this study are available from the
+corresponding author upon reasonable request.
+
+\bibliography{references}
+
+\end{document}

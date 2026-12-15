@@ -1,0 +1,5 @@
+PWD D:/User/mayuhang/Cross dimensional transfer learning/StudyOfSymmetricSweptWings/06KnowledgeModel/AIAA/Paper_v4
+INPUT d:/User/mayuhang/Cross dimensional transfer learning/StudyOfSymmetricSweptWings/.tools/texlive/texmf.cnf
+INPUT d:/User/mayuhang/Cross dimensional transfer learning/StudyOfSymmetricSweptWings/.tools/texlive/texmf-dist/web2c/texmf.cnf
+INPUT d:/User/mayuhang/Cross dimensional transfer learning/StudyOfSymmetricSweptWings/.tools/texlive/texmf-var/web2c/pdftex/pdflatex.fmt
+INPUT main.tex

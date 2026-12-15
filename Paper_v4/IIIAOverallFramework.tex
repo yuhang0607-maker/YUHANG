@@ -1,0 +1,15 @@
+\subsection{Overall Prediction Framework}
+\label{sec:method-overview}
+
+The overall prediction framework is illustrated in Fig.~\ref{fig:hierarchical-framework}. Using the aerodynamic databases described in Sec.~\ref{sec:aerodynamic-databases}, the baseline sectional pressure response is learned from infinite-span swept-wing data, while the localized pressure variations associated with finite-span effects are modeled separately in the wing-root and wing-tip regions using pressure differences between paired finite- and infinite-span configurations.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{Fig05.pdf}
+    \caption{Overall framework of hierarchical aerodynamic knowledge transfer and prediction.}
+    \label{fig:hierarchical-framework}
+\end{figure*}
+
+To transfer the learned aerodynamic knowledge to wings with varying sectional geometries and planforms, the effective sweep angle and local Reynolds number are used to establish the correspondence in sectional flow conditions, while integral-chord coordinates account for the influence of spanwise chord variations on the regional distance mapping. The resulting sectional pressure predictions and regional corrections are combined through spatial weighting and amplitude calibration to construct a three-dimensional pressure prior corresponding to the target-wing geometry and freestream conditions.
+
+Taking the pressure prior as both an initial pressure estimate and an explicit model input, the residual pressure model incorporates local wing geometry, flow conditions, and aerodynamic features extracted from the pretrained sectional pressure model. With a limited number of high-fidelity target-wing samples, the model learns the remaining pressure variations through chordwise feature extraction and spanwise information exchange, with the final pressure distribution reconstructed by adding the predicted residual to the prior.The reconstructed pressure distributions on both wing surfaces are further combined with geometric and flow-condition information for regression of the lift, drag, and pitching-moment coefficients using limited target-wing samples.

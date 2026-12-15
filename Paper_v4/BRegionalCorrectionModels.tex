@@ -1,0 +1,17 @@
+\section{Architecture of the Wing-Root and Wing-Tip Correction Models}
+\label{app:regional-correction-models}
+
+The wing-root and wing-tip correction models adopt the network architecture illustrated in Fig.~\ref{fig:regional-architecture}. The lower-surface geometry and predicted sectional pressure are interpolated onto the upper-surface chordwise grid to construct a common input representation.
+
+The network input consists of ten channels: the upper- and lower-surface ordinates, the corresponding sectional pressure predictions, five broadcast conditioning channels comprising the four flow-condition parameters and the regional distance coordinate, and one normalized chordwise-coordinate channel.
+
+The input is processed by an initial one-dimensional convolution followed by six multiscale residual blocks with dilation factors $(1,2,4,2,1,2)$. Each residual block combines conventional and dilated convolutions with channel mixing and residual connections.
+
+A zero-initialized two-channel prediction head produces the upper- and lower-surface pressure corrections on the common chordwise grid. The predicted lower-surface correction is subsequently interpolated back to its original grid. Each spanwise section is processed independently.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{Fig20.png}
+    \caption{Network architecture of the wing-root and wing-tip correction models.}
+    \label{fig:regional-architecture}
+\end{figure*}

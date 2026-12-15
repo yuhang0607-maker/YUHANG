@@ -1,0 +1,99 @@
+\subsection{Cross-Dimensional Knowledge Transfer and Pressure Prior Construction}
+\label{sec:knowledge-projection}
+
+\subsubsection{Local Geometric and Flow-Condition Mapping}
+\label{sec:local-parameter-mapping}
+
+At each spanwise section of the target wing, the local airfoil geometry is represented using the surface coordinates described in Sec.~\ref{sec:sectional-baseline}, with the local Reynolds number $Re(z)$ determined from the freestream conditions and local chord length.
+
+The aerodynamic knowledge models are developed for constant-chord configurations, in which the leading-edge and quarter-chord sweep angles coincide. To account for the difference between these angles in tapered wings, an empirical effective sweep angle is introduced to describe the transition from the leading-edge sweep at the wing root toward the quarter-chord sweep farther outboard:
+\begin{equation}
+    \Lambda_{\mathrm{eff}}(z)
+    =
+    \Lambda_{c/4}
+    +
+    \left(\Lambda_{\mathrm{LE}}-\Lambda_{c/4}\right)
+    \exp\left[
+        -\left(\frac{z}{L_{\Lambda}c_r}\right)^p
+    \right],
+    \label{eq:effective-sweep-mapping}
+\end{equation}
+where $\Lambda_{\mathrm{LE}}$ and $\Lambda_{c/4}$ are the leading-edge and quarter-chord sweep angles, $z$ is the spanwise coordinate measured from the wing root, and $c_r$ is the root chord. As shown in Fig.~\ref{fig:effective-sweep-profile}, $L_{\Lambda}$ and $p$ govern the spanwise transition scale and decay profile, respectively, with $L_{\Lambda}=0.75$ and $p=4$ selected through parametric analysis of the initial pressure-prior errors over the full wing and the wing-root region on the validation set.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Fig06.pdf}
+    \caption{Effects of transition scale and shape parameter on the effective sweep angle.}
+    \label{fig:effective-sweep-profile}
+\end{figure}
+
+With the selected mapping parameters, the flow-condition vector at each spanwise section is expressed as $\boldsymbol{\mu}(z)=[M_\infty,\alpha,\Lambda_{\mathrm{eff}}(z),\log_{10}(Re(z)/10^7)]^{\mathsf T}$.
+
+\subsubsection{Spanwise Coordinate Mapping}
+\label{sec:spanwise-coordinate-mapping}
+
+To extend the regional pressure corrections learned from constant-chord configurations to tapered wings, the normalized distances from the wing root and tip are expressed in terms of integral-chord coordinates:
+\begin{equation}
+    q_r(z)=\int_0^z \frac{\mathrm{d}\zeta}{c(\zeta)},
+    \qquad
+    q_t(z)=\int_z^{b_h} \frac{\mathrm{d}\zeta}{c(\zeta)},
+    \label{eq:integrated-chord-coordinates}
+\end{equation}
+where $c(\zeta)$ is the local chord length at spanwise position $\zeta$. This formulation accounts for the spanwise variation in chord length and reduces to $q_r=z/c$ and $q_t=(b_h-z)/c$ for constant-chord configurations.
+
+The integral-chord coordinate is selected from three candidate distance mappings based on the overall pressure prediction errors on the validation set. Both the effective sweep parameters and the spanwise coordinate mapping are fixed before evaluation on the independent test set.
+
+\subsubsection{Spatial Weighting and Pressure Prior Construction}
+\label{sec:pressure-prior-construction}
+
+The spatial contributions of the wing-root and wing-tip pressure corrections are governed by normalized sigmoid functions that decrease with increasing distance from the corresponding spanwise boundaries:
+\begin{equation}
+    g_j(q_j)
+    =
+    \frac{
+        \sigma\left[k_j(L_j-q_j)\right]
+    }{
+        \sigma(k_jL_j)
+    },
+    \qquad j\in\{r,t\},
+    \label{eq:regional-gating}
+\end{equation}
+where $\sigma(x)=(1+e^{-x})^{-1}$, and $L_j$ and $k_j$ determine the transition location and steepness, respectively. The normalization ensures $g_j(0)=1$, with independent weighting parameters for the root and tip regions but identical weights for the upper and lower surfaces within each region.
+
+The three-dimensional pressure prior is obtained by combining the sectional pressure prediction with the spatially weighted and amplitude-scaled regional corrections:
+\begin{equation}
+    \begin{aligned}
+        C_{p,s}^{\mathrm{prior}}(z,\xi)
+        ={}&
+        \widehat{C}_{p,s}^{\mathrm{sec}}(z,\xi)
+        \\
+        &+
+        a_{r,s}g_r\!\left[q_r(z)\right]
+        \widehat{\Delta C}_{p,r,s}(z,\xi)
+        \\
+        &+
+        a_{t,s}g_t\!\left[q_t(z)\right]
+        \widehat{\Delta C}_{p,t,s}(z,\xi),
+    \end{aligned}
+    \label{eq:hierarchical-pressure-prior}
+\end{equation}
+where $a_{r,s}$ and $a_{t,s}$ are the surface-specific amplitude factors for the wing-root and wing-tip corrections, respectively.
+
+Starting from prescribed spatial weights and unit amplitude factors, the regional correction amplitudes are calibrated separately for the upper and lower surfaces using ridge-regularized least squares on the target-wing training samples:
+\begin{equation}
+    \boldsymbol{a}_s^{*}
+    =
+    \underset{\boldsymbol{a}_s}{\arg\min}
+    \left(
+        \left\|
+            \boldsymbol{X}_s\boldsymbol{a}_s
+            -
+            \boldsymbol{y}_s
+        \right\|_2^2
+        +
+        \lambda_a
+        \left\|\boldsymbol{a}_s\right\|_2^2
+    \right),
+    \label{eq:amplitude-calibration}
+\end{equation}
+where $\boldsymbol{a}_s=[a_{r,s},a_{t,s}]^{\mathsf T}$, the columns of $\boldsymbol{X}_s$ contain the spatially weighted root and tip pressure corrections, $\boldsymbol{y}_s$ represents the differences between the CFD pressures and sectional pressure predictions, and $\lambda_a$ is the regularization parameter. For the $N=20$ calibration assessment, the amplitude factors are fitted exclusively on the training subset before evaluation on the validation set.

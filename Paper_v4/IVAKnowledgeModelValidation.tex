@@ -1,0 +1,30 @@
+\subsection{Training and Validation of Aerodynamic Knowledge Models}
+\label{sec:knowledge-validation}
+
+\subsubsection{Sectional Pressure Prediction}
+\label{sec:sectional-model-validation}
+
+The infinite-span swept-wing database comprises 17,986 aerodynamic states, divided into training, validation, and test sets at a ratio of approximately $9:0.5:0.5$. The model was trained for up to 2,000 epochs using the AdamW optimizer with an initial learning rate of $10^{-3}$, a weight decay of $10^{-4}$, and a batch size of 128, with the final model selected according to the validation loss.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{Fig07.pdf}
+    \caption{Sectional pressure predictions for four test cases with relatively large prediction errors.}
+    \label{fig:sectional-pressure-prediction}
+\end{figure*}
+
+The sectional pressure predictions yield an RMSE of $2.694\times10^{-3}$ and an MAE of $9.580\times10^{-4}$ on the test set. Even for the four cases with relatively large prediction errors shown in Fig.~\ref{fig:sectional-pressure-prediction}, the predicted pressure distributions are in close agreement with the CFD results over most of the chord, with the discrepancies occurring primarily in regions of rapid pressure variation on the upper surface.
+
+\subsubsection{Wing-Root and Wing-Tip Pressure Corrections}
+\label{sec:regional-correction-validation}
+
+The dataset comprises 16,222 aerodynamic states, divided into training, validation, and test sets at a ratio of approximately $9:0.5:0.5$. Both regional correction models were trained independently using the same data partition for up to 900 epochs with the AdamW optimizer, an initial learning rate of $10^{-3}$, a weight decay of $1.5\times10^{-4}$, and a batch size of 64, with the final models selected according to their respective validation losses.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{Fig08.pdf}
+    \caption{CFD and predicted pressure corrections in the wing-root and wing-tip regions.}
+    \label{fig:regional-correction-prediction}
+\end{figure*}
+
+The RMSE values of the wing-root and wing-tip pressure correction predictions on the test set are $2.229\times10^{-3}$ and $2.365\times10^{-3}$, respectively, with corresponding MAE values of $7.949\times10^{-4}$ and $8.736\times10^{-4}$. Figure~\ref{fig:regional-correction-prediction} compares the $\Delta C_p$ contours and chordwise profiles at different spanwise locations for the test case with the largest RMSE in both regions, showing that the models predict the overall pressure correction distributions and their spanwise variations with good accuracy despite local deviations in the upper-surface correction magnitudes, thereby providing effective regional corrections for the construction of the three-dimensional pressure prior.

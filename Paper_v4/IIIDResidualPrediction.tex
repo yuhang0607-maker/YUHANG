@@ -1,0 +1,44 @@
+\subsection{Target-Wing Aerodynamic Prediction}
+\label{sec:target-prediction}
+
+The residual pressure model incorporates the three-dimensional pressure prior and aerodynamic features extracted from the frozen sectional pressure model, together with local wing geometry, flow conditions, and spanwise position information, to learn the pressure discrepancy from a limited number of target-wing training samples. Surface-specific convolutional encoders and multiscale axial residual blocks are employed to extract chordwise and spanwise features, followed by a shared-weight spanwise Transformer that processes the upper and lower surfaces separately. Cross-surface feature interaction is subsequently achieved by pooling the chordwise features of both surfaces and processing their combined spanwise representation, from which surface-specific contextual features are obtained and added to the corresponding feature maps.
+
+To account for localized pressure rises under transonic conditions, a parametric correction branch is introduced on the upper surface, where the reference shock location is estimated from the chordwise pressure gradient of the current pressure prior and refined using the learned aerodynamic features. The standardized pressure residual is then expressed as
+\begin{equation}
+    \begin{aligned}
+        r_u &= r_u^{\mathrm{conv}}
+        + \pi_{\mathrm{sh}}
+        \left[
+        A_G \exp\left(-\frac{d^2}{2w^2}\right)
+        + A_S \operatorname{sigmoid}\left(\frac{d}{w}\right)
+        \right],\\
+        r_l &= r_l^{\mathrm{conv}},
+    \end{aligned}
+    \label{eq:upper-shock-correction}
+\end{equation}
+where $r_s^{\mathrm{conv}}$ denotes the residual predicted by the convolutional output head, $d=\xi-\xi_{\mathrm{sh}}$ is the chordwise distance from the predicted correction center, $w$ is the correction width, $\pi_{\mathrm{sh}}$ is the shock-presence factor, and $A_G$ and $A_S$ are the amplitudes of the Gaussian and smooth-step components, respectively.
+
+The three-dimensional pressure distribution is reconstructed by adding the predicted pressure residual to the pressure prior:
+\begin{equation}
+    \widehat{C}_{p,s}^{3D}(\eta,\xi)
+    =
+    C_{p,s}^{\mathrm{prior}}(\eta,\xi)
+    +
+    \sigma_s r_s(\eta,\xi),
+    \label{eq:target-pressure-reconstruction}
+\end{equation}
+where $\sigma_s$ is the surface-specific root-mean-square (RMS) scale of the pressure discrepancy between the CFD solutions and the initial amplitude-calibrated pressure prior, evaluated over the valid surface nodes of the target-wing training samples. The residual output heads and the amplitude channels of the parametric correction branch are initialized to zero, such that the initial pressure prediction coincides with the pressure prior.
+
+The training objective combines the pointwise mean squared error of the reconstructed pressure field with three auxiliary losses associated with the location, strength, and presence of localized pressure rises:
+\begin{equation}
+    \mathcal{L}
+    =
+    \mathcal{L}_{p}
+    + 2\times10^{-4}\mathcal{L}_{\mathrm{loc}}
+    + 10^{-4}\mathcal{L}_{\mathrm{str}}
+    + 5\times10^{-5}\mathcal{L}_{\mathrm{pre}},
+    \label{eq:target-pressure-loss}
+\end{equation}
+where $\mathcal{L}_{p}$ assigns equal weight to each valid pressure node on the upper and lower surfaces. With the pretrained aerodynamic knowledge models kept frozen, the residual network is initially trained using a fixed, amplitude-calibrated pressure prior, followed by joint optimization of the residual network, spatial weighting parameters, and amplitude factors. The detailed network architecture, auxiliary loss formulations, and training configuration are provided in Appendix~\ref{app:target-residual}.
+
+For aerodynamic coefficient prediction, a one-dimensional convolutional network extracts spanwise features from the predicted surface pressure distributions and the corresponding local geometric and flow-condition descriptors. These features are combined with global wing geometry and freestream conditions for separate regression of the lift coefficient $C_L$, drag coefficient $C_D$, and pitching-moment coefficient $C_{M_z}$.
