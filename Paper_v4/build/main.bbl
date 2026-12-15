@@ -7,108 +7,180 @@
   \providecommand{\doi}[1]{\discretionary{}{}{}https://doi.org/#1}\else
   \providecommand{\doi}[1]{\discretionary{}{}{}\urlstyle{rm}\url{https://doi.org/#1}}\fi
 
-\bibitem[{Brunton et~al.(2020)Brunton, Noack, and Koumoutsakos}]{Brunton2020MLFluid}
-Brunton, S.~L., Noack, B.~R., and Koumoutsakos, P., \enquote{Machine Learning for Fluid Mechanics,} \emph{Annual Review of Fluid Mechanics}, Vol.~52, 2020, pp. 477--508.
+\bibitem[{Brunton et~al.(2020)Brunton, Noack, and
+  Koumoutsakos}]{Brunton2020MLFluid}
+Brunton, S.~L., Noack, B.~R., and Koumoutsakos, P., \enquote{Machine Learning
+  for Fluid Mechanics,} \emph{Annual Review of Fluid Mechanics}, Vol.~52, 2020,
+  pp. 477--508.
 \newblock \doi{10.1146/annurev-fluid-010719-060214}.
 
-\bibitem[{Bhatnagar et~al.(2019)Bhatnagar, Afshar, Pan, Duraisamy, and Kaushik}]{Bhatnagar2019CNNFlow}
-Bhatnagar, S., Afshar, Y., Pan, S., Duraisamy, K., and Kaushik, S., \enquote{Prediction of Aerodynamic Flow Fields Using Convolutional Neural Networks,} \emph{Computational Mechanics}, Vol.~64, No.~2, 2019, pp. 525--545.
+\bibitem[{Bhatnagar et~al.(2019)Bhatnagar, Afshar, Pan, Duraisamy, and
+  Kaushik}]{Bhatnagar2019CNNFlow}
+Bhatnagar, S., Afshar, Y., Pan, S., Duraisamy, K., and Kaushik, S.,
+  \enquote{Prediction of Aerodynamic Flow Fields Using Convolutional Neural
+  Networks,} \emph{Computational Mechanics}, Vol.~64, No.~2, 2019, pp.
+  525--545.
 \newblock \doi{10.1007/s00466-019-01740-0}.
 
-\bibitem[{Thuerey et~al.(2020)Thuerey, Wei{\ss}enow, Prantl, and Hu}]{Thuerey2020DeepRANS}
-Thuerey, N., Wei{\ss}enow, K., Prantl, L., and Hu, X., \enquote{Deep Learning Methods for Reynolds-Averaged Navier--Stokes Simulations of Airfoil Flows,} \emph{AIAA Journal}, Vol.~58, No.~1, 2020, pp. 25--36.
+\bibitem[{Thuerey et~al.(2020)Thuerey, Wei{\ss}enow, Prantl, and
+  Hu}]{Thuerey2020DeepRANS}
+Thuerey, N., Wei{\ss}enow, K., Prantl, L., and Hu, X., \enquote{Deep Learning
+  Methods for Reynolds-Averaged Navier--Stokes Simulations of Airfoil Flows,}
+  \emph{AIAA Journal}, Vol.~58, No.~1, 2020, pp. 25--36.
 \newblock \doi{10.2514/1.J058291}.
 
 \bibitem[{Hui et~al.(2020)Hui, Bai, Wang, and Zhang}]{Hui2020FastPressure}
-Hui, X., Bai, J., Wang, H., and Zhang, Y., \enquote{Fast Pressure Distribution Prediction of Airfoils Using Deep Learning,} \emph{Aerospace Science and Technology}, Vol. 105, 2020, p. 105949.
+Hui, X., Bai, J., Wang, H., and Zhang, Y., \enquote{Fast Pressure Distribution
+  Prediction of Airfoils Using Deep Learning,} \emph{Aerospace Science and
+  Technology}, Vol. 105, 2020, p. 105949.
 \newblock \doi{10.1016/j.ast.2020.105949}.
 
 \bibitem[{Duru et~al.(2022)Duru, Alemdar, and Baran}]{Duru2022TransonicFlow}
-Duru, C., Alemdar, H., and Baran, {\"O}.~U., \enquote{A Deep Learning Approach for the Transonic Flow Field Predictions around Airfoils,} \emph{Computers \& Fluids}, Vol. 236, 2022, p. 105312.
+Duru, C., Alemdar, H., and Baran, {\"O}.~U., \enquote{A Deep Learning Approach
+  for the Transonic Flow Field Predictions around Airfoils,} \emph{Computers \&
+  Fluids}, Vol. 236, 2022, p. 105312.
 \newblock \doi{10.1016/j.compfluid.2022.105312}.
 
 \bibitem[{Shen et~al.(2023)Shen, Huang, Wang, Xu, and Liu}]{Shen2023General3D}
-Shen, Y., Huang, W., Wang, Z., Xu, D.-F., and Liu, C.-Y., \enquote{A Deep Learning Framework for Aerodynamic Pressure Prediction on General Three-Dimensional Configurations,} \emph{Physics of Fluids}, Vol.~35, No.~10, 2023, p. 107111.
+Shen, Y., Huang, W., Wang, Z., Xu, D.-F., and Liu, C.-Y., \enquote{A Deep
+  Learning Framework for Aerodynamic Pressure Prediction on General
+  Three-Dimensional Configurations,} \emph{Physics of Fluids}, Vol.~35, No.~10,
+  2023, p. 107111.
 \newblock \doi{10.1063/5.0172437}.
 
-\bibitem[{Immordino et~al.(2024)Immordino, Da~Ronch, and Righi}]{Immordino2024TransonicDL}
-Immordino, G., Da~Ronch, A., and Righi, M., \enquote{Steady-State Transonic Flowfield Prediction via Deep-Learning Framework,} \emph{AIAA Journal}, Vol.~62, No.~5, 2024, pp. 1915--1931.
+\bibitem[{Immordino et~al.(2024)Immordino, Da~Ronch, and
+  Righi}]{Immordino2024TransonicDL}
+Immordino, G., Da~Ronch, A., and Righi, M., \enquote{Steady-State Transonic
+  Flowfield Prediction via Deep-Learning Framework,} \emph{AIAA Journal},
+  Vol.~62, No.~5, 2024, pp. 1915--1931.
 \newblock \doi{10.2514/1.J063545}.
 
 \bibitem[{Zuo et~al.(2025)Zuo, Ye, Yuan, and Zhang}]{Zuo2025Flow3DNet}
-Zuo, K., Ye, Z., Yuan, X., and Zhang, W., \enquote{{Flow3DNet}: A Deep Learning Framework for Efficient Simulation of Three-Dimensional Wing Flow Fields,} \emph{Aerospace Science and Technology}, Vol. 159, 2025, p. 109991.
+Zuo, K., Ye, Z., Yuan, X., and Zhang, W., \enquote{{Flow3DNet}: A Deep Learning
+  Framework for Efficient Simulation of Three-Dimensional Wing Flow Fields,}
+  \emph{Aerospace Science and Technology}, Vol. 159, 2025, p. 109991.
 \newblock \doi{10.1016/j.ast.2025.109991}.
 
-\bibitem[{Yang et~al.(2026)Yang, Tang, Liu, Thuerey, Zhang, and Chen}]{Yang2026SuperWing}
-Yang, Y., Tang, W., Liu, M., Thuerey, N., Zhang, Y., and Chen, H., \enquote{{SuperWing}: A Comprehensive Transonic Wing Dataset for Data-Driven Aerodynamic Design,} \emph{Scientific Data}, Vol.~13, No.~1, 2026, p. 1113.
+\bibitem[{Yang et~al.(2026)Yang, Tang, Liu, Thuerey, Zhang, and
+  Chen}]{Yang2026SuperWing}
+Yang, Y., Tang, W., Liu, M., Thuerey, N., Zhang, Y., and Chen, H.,
+  \enquote{{SuperWing}: A Comprehensive Transonic Wing Dataset for Data-Driven
+  Aerodynamic Design,} \emph{Scientific Data}, Vol.~13, No.~1, 2026, p. 1113.
 \newblock \doi{10.1038/s41597-026-07769-0}.
 
-\bibitem[{Zhang et~al.(2021)Zhang, Xie, Ji, Zhu, and Zheng}]{Zhang2021MultifidelityDNN}
-Zhang, X., Xie, F., Ji, T., Zhu, Z., and Zheng, Y., \enquote{Multi-Fidelity Deep Neural Network Surrogate Model for Aerodynamic Shape Optimization,} \emph{Computer Methods in Applied Mechanics and Engineering}, Vol. 373, 2021, p. 113485.
+\bibitem[{Zhang et~al.(2021)Zhang, Xie, Ji, Zhu, and
+  Zheng}]{Zhang2021MultifidelityDNN}
+Zhang, X., Xie, F., Ji, T., Zhu, Z., and Zheng, Y., \enquote{Multi-Fidelity
+  Deep Neural Network Surrogate Model for Aerodynamic Shape Optimization,}
+  \emph{Computer Methods in Applied Mechanics and Engineering}, Vol. 373, 2021,
+  p. 113485.
 \newblock \doi{10.1016/j.cma.2020.113485}.
 
 \bibitem[{Li et~al.(2022)Li, Kou, and Zhang}]{Li2022Multifidelity}
-Li, K., Kou, J., and Zhang, W., \enquote{Deep Learning for Multifidelity Aerodynamic Distribution Modeling from Experimental and Simulation Data,} \emph{AIAA Journal}, Vol.~60, No.~7, 2022, pp. 4413--4427.
+Li, K., Kou, J., and Zhang, W., \enquote{Deep Learning for Multifidelity
+  Aerodynamic Distribution Modeling from Experimental and Simulation Data,}
+  \emph{AIAA Journal}, Vol.~60, No.~7, 2022, pp. 4413--4427.
 \newblock \doi{10.2514/1.J061330}.
 
-\bibitem[{Leng et~al.(2024)Leng, Feng, Huang, Shen, and Wang}]{Leng2024VariableFidelity}
-Leng, J.-X., Feng, Y., Huang, W., Shen, Y., and Wang, Z.-G., \enquote{Variable-Fidelity Surrogate Model Based on Transfer Learning and Its Application in Multidisciplinary Design Optimization of Aircraft,} \emph{Physics of Fluids}, Vol.~36, No.~1, 2024, p. 017131.
+\bibitem[{Leng et~al.(2024)Leng, Feng, Huang, Shen, and
+  Wang}]{Leng2024VariableFidelity}
+Leng, J.-X., Feng, Y., Huang, W., Shen, Y., and Wang, Z.-G.,
+  \enquote{Variable-Fidelity Surrogate Model Based on Transfer Learning and Its
+  Application in Multidisciplinary Design Optimization of Aircraft,}
+  \emph{Physics of Fluids}, Vol.~36, No.~1, 2024, p. 017131.
 \newblock \doi{10.1063/5.0188386}.
 
 \bibitem[{Huang et~al.(2026)Huang, Wu, Ji, and Xie}]{Huang2026MFDeepONet}
-Huang, Y., Wu, S., Ji, T., and Xie, F., \enquote{A Multi-Fidelity Deep Operator Network for Parametric Transonic Flow Modeling with Shock Discontinuity,} \emph{Journal of Computational Physics}, Vol. 545, 2026, p. 114455.
+Huang, Y., Wu, S., Ji, T., and Xie, F., \enquote{A Multi-Fidelity Deep Operator
+  Network for Parametric Transonic Flow Modeling with Shock Discontinuity,}
+  \emph{Journal of Computational Physics}, Vol. 545, 2026, p. 114455.
 \newblock \doi{10.1016/j.jcp.2025.114455}.
 
 \bibitem[{Wang et~al.(2023)Wang, Liu, Yu, Wu, and Lyu}]{Wang2023DeepTransfer}
-Wang, Z., Liu, X., Yu, J., Wu, H., and Lyu, H., \enquote{A General Deep Transfer Learning Framework for Predicting the Flow Field of Airfoils with Small Data,} \emph{Computers \& Fluids}, Vol. 251, 2023, p. 105738.
+Wang, Z., Liu, X., Yu, J., Wu, H., and Lyu, H., \enquote{A General Deep
+  Transfer Learning Framework for Predicting the Flow Field of Airfoils with
+  Small Data,} \emph{Computers \& Fluids}, Vol. 251, 2023, p. 105738.
 \newblock \doi{10.1016/j.compfluid.2022.105738}.
 
 \bibitem[{Qu et~al.(2022)Qu, Liu, Yu, An, Liu, and Lyu}]{Qu2022SpatialTransfer}
-Qu, X., Liu, Z., Yu, B., An, W., Liu, X., and Lyu, H., \enquote{Predicting Pressure Coefficients of Wing Surface Based on the Transfer of Spatial Dependency,} \emph{AIP Advances}, Vol.~12, No.~5, 2022, p. 055225.
+Qu, X., Liu, Z., Yu, B., An, W., Liu, X., and Lyu, H., \enquote{Predicting
+  Pressure Coefficients of Wing Surface Based on the Transfer of Spatial
+  Dependency,} \emph{AIP Advances}, Vol.~12, No.~5, 2022, p. 055225.
 \newblock \doi{10.1063/5.0093144}.
 
-\bibitem[{Yang et~al.(2024)Yang, Li, Zhang, Lu, and Chen}]{Yang2024TransferableWing}
-Yang, Y., Li, R., Zhang, Y., Lu, L., and Chen, H., \enquote{Transferable Machine Learning Model for the Aerodynamic Prediction of Swept Wings,} \emph{Physics of Fluids}, Vol.~36, No.~7, 2024, p. 076105.
+\bibitem[{Yang et~al.(2024)Yang, Li, Zhang, Lu, and
+  Chen}]{Yang2024TransferableWing}
+Yang, Y., Li, R., Zhang, Y., Lu, L., and Chen, H., \enquote{Transferable
+  Machine Learning Model for the Aerodynamic Prediction of Swept Wings,}
+  \emph{Physics of Fluids}, Vol.~36, No.~7, 2024, p. 076105.
 \newblock \doi{10.1063/5.0213830}.
 
-\bibitem[{Zhao et~al.(2016)Zhao, Zhang, Chen, Chen, and Zhang}]{Zhao2016SupercriticalWing}
-Zhao, T., Zhang, Y., Chen, H., Chen, Y., and Zhang, M., \enquote{Supercritical Wing Design Based on Airfoil Optimization and {2.75D} Transformation,} \emph{Aerospace Science and Technology}, Vol.~56, 2016, pp. 168--182.
+\bibitem[{Zhao et~al.(2016)Zhao, Zhang, Chen, Chen, and
+  Zhang}]{Zhao2016SupercriticalWing}
+Zhao, T., Zhang, Y., Chen, H., Chen, Y., and Zhang, M., \enquote{Supercritical
+  Wing Design Based on Airfoil Optimization and {2.75D} Transformation,}
+  \emph{Aerospace Science and Technology}, Vol.~56, 2016, pp. 168--182.
 \newblock \doi{10.1016/j.ast.2016.07.010}.
 
 \bibitem[{Xu et~al.(2022)Xu, Han, and Song}]{Xu2022Improved275D}
-Xu, Z., Han, Z.-H., and Song, W.-P., \enquote{An Improved {2.75D} Method Relating Pressure Distributions of {2D} Airfoils and {3D} Wings,} \emph{Aerospace Science and Technology}, Vol. 128, 2022, p. 107789.
+Xu, Z., Han, Z.-H., and Song, W.-P., \enquote{An Improved {2.75D} Method
+  Relating Pressure Distributions of {2D} Airfoils and {3D} Wings,}
+  \emph{Aerospace Science and Technology}, Vol. 128, 2022, p. 107789.
 \newblock \doi{10.1016/j.ast.2022.107789}.
 
 \bibitem[{Li et~al.(2023)Li, Zhang, and Chen}]{Li2023AirfoilToWing}
-Li, R., Zhang, Y., and Chen, H., \enquote{Transfer Learning from Two-Dimensional Supercritical Airfoils to Three-Dimensional Transonic Swept Wings,} \emph{Chinese Journal of Aeronautics}, Vol.~36, No.~9, 2023, pp. 96--110.
+Li, R., Zhang, Y., and Chen, H., \enquote{Transfer Learning from
+  Two-Dimensional Supercritical Airfoils to Three-Dimensional Transonic Swept
+  Wings,} \emph{Chinese Journal of Aeronautics}, Vol.~36, No.~9, 2023, pp.
+  96--110.
 \newblock \doi{10.1016/j.cja.2023.04.008}.
 
-\bibitem[{Yang et~al.(2025)Yang, Li, Zhang, Lu, and Chen}]{Yang2025PhysicsEmbeddedTransfer}
-Yang, Y., Li, R., Zhang, Y., Lu, L., and Chen, H., \enquote{Rapid Aerodynamic Prediction of Swept Wings via Physics-Embedded Transfer Learning,} \emph{AIAA Journal}, Vol.~63, No.~6, 2025, pp. 2545--2559.
+\bibitem[{Yang et~al.(2025)Yang, Li, Zhang, Lu, and
+  Chen}]{Yang2025PhysicsEmbeddedTransfer}
+Yang, Y., Li, R., Zhang, Y., Lu, L., and Chen, H., \enquote{Rapid Aerodynamic
+  Prediction of Swept Wings via Physics-Embedded Transfer Learning,} \emph{AIAA
+  Journal}, Vol.~63, No.~6, 2025, pp. 2545--2559.
 \newblock \doi{10.2514/1.J064576}.
 
-\bibitem[{D'Aguanno et~al.(2022)D'Aguanno, Schrijer, and van Oudheusden}]{DAguanno2022FiniteWing}
-D'Aguanno, A., Schrijer, F. F.~J., and van Oudheusden, B.~W., \enquote{Finite-Wing and Sweep Effects on Transonic Buffet Behavior,} \emph{AIAA Journal}, Vol.~60, No.~12, 2022, pp. 6715--6725.
+\bibitem[{D'Aguanno et~al.(2022)D'Aguanno, Schrijer, and van
+  Oudheusden}]{DAguanno2022FiniteWing}
+D'Aguanno, A., Schrijer, F. F.~J., and van Oudheusden, B.~W.,
+  \enquote{Finite-Wing and Sweep Effects on Transonic Buffet Behavior,}
+  \emph{AIAA Journal}, Vol.~60, No.~12, 2022, pp. 6715--6725.
 \newblock \doi{10.2514/1.J061974}.
 
-\bibitem[{Toosi et~al.(2024)Toosi, Peplinski, Schlatter, and Vinuesa}]{Toosi2024FiniteSpan}
-Toosi, S., Peplinski, A., Schlatter, P., and Vinuesa, R., \enquote{The Impact of Finite Span and Wing-Tip Vortices on a Turbulent {NACA0012} Wing,} \emph{Journal of Fluid Mechanics}, Vol. 997, 2024, p. A68.
+\bibitem[{Toosi et~al.(2024)Toosi, Peplinski, Schlatter, and
+  Vinuesa}]{Toosi2024FiniteSpan}
+Toosi, S., Peplinski, A., Schlatter, P., and Vinuesa, R., \enquote{The Impact
+  of Finite Span and Wing-Tip Vortices on a Turbulent {NACA0012} Wing,}
+  \emph{Journal of Fluid Mechanics}, Vol. 997, 2024, p. A68.
 \newblock \doi{10.1017/jfm.2024.667}.
 
 \bibitem[{Kulfan(2008)}]{Kulfan2008}
-Kulfan, B.~M., \enquote{Universal Parametric Geometry Representation Method,} \emph{Journal of Aircraft}, Vol.~45, No.~1, 2008, pp. 142--158.
+Kulfan, B.~M., \enquote{Universal Parametric Geometry Representation Method,}
+  \emph{Journal of Aircraft}, Vol.~45, No.~1, 2008, pp. 142--158.
 \newblock \doi{10.2514/1.29958}.
 
-\bibitem[{Mader et~al.(2020)Mader, Kenway, Yildirim, and Martins}]{Mader2020ADflow}
-Mader, C.~A., Kenway, G. K.~W., Yildirim, A., and Martins, J. R. R.~A., \enquote{{ADflow}: An Open-Source Computational Fluid Dynamics Solver for Aerodynamic and Multidisciplinary Optimization,} \emph{Journal of Aerospace Information Systems}, Vol.~17, No.~9, 2020, pp. 508--527.
+\bibitem[{Mader et~al.(2020)Mader, Kenway, Yildirim, and
+  Martins}]{Mader2020ADflow}
+Mader, C.~A., Kenway, G. K.~W., Yildirim, A., and Martins, J. R. R.~A.,
+  \enquote{{ADflow}: An Open-Source Computational Fluid Dynamics Solver for
+  Aerodynamic and Multidisciplinary Optimization,} \emph{Journal of Aerospace
+  Information Systems}, Vol.~17, No.~9, 2020, pp. 508--527.
 \newblock \doi{10.2514/1.I010796}.
 
-\bibitem[{Yildirim et~al.(2019)Yildirim, Kenway, Mader, and Martins}]{Yildirim2019ANK}
-Yildirim, A., Kenway, G. K.~W., Mader, C.~A., and Martins, J. R. R.~A., \enquote{A Jacobian-Free Approximate Newton--Krylov Startup Strategy for {RANS} Simulations,} \emph{Journal of Computational Physics}, Vol. 397, 2019, p. 108741.
+\bibitem[{Yildirim et~al.(2019)Yildirim, Kenway, Mader, and
+  Martins}]{Yildirim2019ANK}
+Yildirim, A., Kenway, G. K.~W., Mader, C.~A., and Martins, J. R. R.~A.,
+  \enquote{A Jacobian-Free Approximate Newton--Krylov Startup Strategy for
+  {RANS} Simulations,} \emph{Journal of Computational Physics}, Vol. 397, 2019,
+  p. 108741.
 \newblock \doi{10.1016/j.jcp.2019.06.018}.
 
 \bibitem[{Fritsch and Butland(1984)}]{FritschButland1984}
-Fritsch, F.~N., and Butland, J., \enquote{A Method for Constructing Local Monotone Piecewise Cubic Interpolants,} \emph{SIAM Journal on Scientific and Statistical Computing}, Vol.~5, No.~2, 1984, pp. 300--304.
+Fritsch, F.~N., and Butland, J., \enquote{A Method for Constructing Local
+  Monotone Piecewise Cubic Interpolants,} \emph{SIAM Journal on Scientific and
+  Statistical Computing}, Vol.~5, No.~2, 1984, pp. 300--304.
 \newblock \doi{10.1137/0905021}.
 
 \end{thebibliography}
